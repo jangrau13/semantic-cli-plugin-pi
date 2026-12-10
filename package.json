@@ -1,0 +1,22 @@
+{
+  "name": "semantic-cli-plugin-pi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "codemode's tool in the pi coding agent, with the questions of Semantic MCP services (hitl's ask and confirm) asked in pi's own dialogs.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./src/extension.ts"]
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  }
+}
