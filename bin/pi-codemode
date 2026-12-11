@@ -1,0 +1,9 @@
+#!/bin/sh
+# pi with codemode as its only tool and codemode-prompt.md as its system prompt. Plain `pi` does not change.
+# --no-extensions also drops pi's own codemode, tool_search and MCP; -e loads this package again.
+here=$(cd "$(dirname "$0")/.." && pwd)
+mkdir -p "$PWD/tmp"
+# Each script goes to the log, and the log is a page at http://127.0.0.1:8095/ (both can be set before).
+export CODEMODE_SCRIPTS="${CODEMODE_SCRIPTS:-$PWD/tmp/codemode-scripts.jsonl}" CODEMODE_WEB="${CODEMODE_WEB:-8095}"
+exec pi --no-extensions -e "$here" --tools codemode --system-prompt "$here/codemode-prompt.md" \
+  --no-context-files --no-skills --no-prompt-templates "$@"
